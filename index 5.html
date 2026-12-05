@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المدقق اللغوي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&family=Amiri:wght@700&display=swap">
+<style>
+/* VOICE: دافئ وهادئ، أداة عمل بروح السوق القديم
+   IDEA: ممر سوق حجري تضيئه فوانيس نحاسية وتتدلى فيه سجاجيد
+   PICTURE: فوانيس معلّقة بتوهّج كهرماني فوق العنوان، وشريط سدو على رأس كل ورقة
+   COLOUR and TYPE: حجر رملي، كهرماني، أحمر سجاد، فيروزي بلاط؛ ثمانية وأميري للعناوين
+   LAYOUT: عنوان تحت الفوانيس، ثم الورقتان جنبًا إلى جنب */
+@font-face{font-family:"Thmanyah Sans";font-weight:400;font-display:swap;src:local("Thmanyah Sans"),local("thmanyahsans-Regular")}
+@font-face{font-family:"Thmanyah Sans";font-weight:700;font-display:swap;src:local("Thmanyah Sans Bold"),local("thmanyahsans-Bold")}
+@font-face{font-family:"Thmanyah Serif Text";font-weight:700;font-display:swap;src:local("thmanyah serif text Bold"),local("thmanyahseriftext-Bold"),local("Thmanyah Serif Text Bold")}
+@font-face{font-family:"Thmanyah Serif Display";font-weight:700;font-display:swap;src:local("Thmanyah Serif Display Bold"),local("thmanyahserifdisplay-Bold")}
+:root{color-scheme:light dark;--f:"Thmanyah Sans","Readex Pro",system-ui,sans-serif;--fd:"Thmanyah Serif Text","Thmanyah Serif Display","Amiri",serif;--bg:light-dark(#e8d4b0,#1a120c);--bg2:light-dark(#d6b98b,#120c08);--paper:light-dark(#fcf5e8,#261a12);--ink:light-dark(#3a2416,#f1e2c8);--mute:light-dark(#7a5c43,#bfa385);--line:light-dark(#e3cfab,#3d2b1e);--red:light-dark(#9b2c22,#ef8a74);--redbg:light-dark(#f6dfd6,#43201a);--grn:light-dark(#22665f,#7fcfc3);--grnbg:light-dark(#dcefe9,#173430);--deep:light-dark(#8e2a22,#f2b43c);--amber:#f2b43c;--teal:#2e6f6a;--rug:#8e2a22}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(ellipse 60% 40% at 80% -5%,rgba(242,180,60,.38),transparent 70%),radial-gradient(ellipse 50% 35% at 10% 0%,rgba(242,180,60,.25),transparent 70%),linear-gradient(180deg,var(--bg),var(--bg2)) fixed;min-height:100vh;color:var(--ink);font:16px/1.7 var(--f);overflow-x:clip}
+.band{padding:0 max(4vw,14px) clamp(20px,3vw,40px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;border-radius:999px;border:1px solid var(--line);background:transparent;padding:0 16px;cursor:pointer;font-weight:600}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+button:disabled{opacity:.5;cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin:0 0 26px;position:relative}
+.lamps{display:flex;justify-content:space-between;padding:0 2%;margin:0 0 4px;height:120px;pointer-events:none}
+.lamps i{display:flex;flex-direction:column;align-items:center}
+.lamps i::before{content:"";width:1.5px;height:var(--h);background:#6b4a22;opacity:.75}
+.lamps svg{width:72px;height:72px;margin-top:-10px}
+.lamps i:nth-child(n+4){display:none}
+@media(min-width:600px){.lamps i:nth-child(n+4){display:flex}.lamps i:nth-child(4){margin-inline:auto}}
+@media(min-width:600px) and (max-width:900px){.lamps i:nth-child(n+6){display:none}}
+.lamps .glow{animation:flick 4s ease-in-out infinite alternate}
+@keyframes flick{to{opacity:.65}}
+h1{font:700 clamp(32px,4.2vw,48px)/1.2 var(--fd);color:var(--deep);margin:0;text-wrap:balance}
+h1 span{color:var(--ink)}
+h1{text-shadow:0 2px 18px rgba(242,180,60,.35)}
+.sub{margin:6px 0 0;color:var(--mute);font-size:16px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.opts label{font-size:14px;color:var(--mute)}
+select{min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--paper);padding:0 10px;font-size:16px}
+</style>
+<div class="band"><div class="wrap">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <radialGradient id="gl"><stop offset="0" stop-color="#ffd27a" stop-opacity=".8"/><stop offset="1" stop-color="#f2b43c" stop-opacity="0"/></radialGradient>
+  <linearGradient id="lb" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffe6ad"/><stop offset="1" stop-color="#e3952a"/></linearGradient>
+  <symbol id="lamp" viewBox="-40 -14 80 80"><circle class="glow" r="36" cy="22" fill="url(#gl)"/><path d="M-3-12h6l3 6h-12z" fill="#6b4a22"/><path d="M-11-6h22l6 11v24l-6 11h-22l-6-11V5z" fill="url(#lb)" stroke="#6b4a22" stroke-width="2.4"/><path d="M0-6v46M-17 17h34M-11 5h22M-11 29h22" stroke="#6b4a22" stroke-width="1.5" opacity=".7"/><path d="M-5 40h10l-5 9z" fill="#6b4a22"/></symbol>
+</defs></svg>
+<div class="lamps" aria-hidden="true">
+  <i style="--h:26px"><svg><use href="#lamp"/></svg></i><i style="--h:6px"><svg><use href="#lamp"/></svg></i><i style="--h:40px"><svg><use href="#lamp"/></svg></i><i style="--h:14px"><svg><use href="#lamp"/></svg></i><i style="--h:34px"><svg><use href="#lamp"/></svg></i><i style="--h:4px"><svg><use href="#lamp"/></svg></i><i style="--h:22px"><svg><use href="#lamp"/></svg></i>
+</div>
+<header>
+  <div>
+    <h1>المدقق <span>اللغوي</span></h1>
+    <p class="sub">الصقي نص التقرير أو ارفعي ملف Word، ويُصحَّح إملائيًا ونحويًا وفي علامات الترقيم، ثم انسخيه جاهزًا.</p>
+  </div>
+  <div class="opts">
+    <label for="mode">مستوى التدقيق</label>
+    <select id="mode">
+      <option value="strict">تصحيح الأخطاء فقط</option>
+      <option value="polish" selected>تصحيح + تحسين الصياغة الرسمية</option>
+    </select>
+  </div>
+</header>
+
+<style>
+.desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.sheet::before{content:"";height:10px;flex:none;background:linear-gradient(var(--rug),var(--rug)) top/100% 2px no-repeat,linear-gradient(var(--rug),var(--rug)) bottom/100% 2px no-repeat,repeating-linear-gradient(90deg,var(--rug) 0 10px,var(--amber) 10px 14px,var(--teal) 14px 24px,var(--amber) 24px 28px)}
+@media(max-width:860px){.desk{grid-template-columns:minmax(0,1fr)}}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px -24px rgba(70,35,10,.55);overflow:hidden;display:flex;flex-direction:column;min-height:520px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line)}
+.bar b{font:700 18px/1.4 var(--fd);color:var(--deep)}
+.bar .grp{display:flex;flex-wrap:wrap;gap:6px}
+textarea{flex:1;width:100%;border:0;resize:vertical;background:transparent;padding:18px 20px;font:18px/2 var(--f);min-height:420px;border-radius:10px}
+textarea:focus-visible{outline-offset:-3px}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 16px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.go{background:var(--rug);border-color:var(--rug);color:#fff3dc;box-shadow:0 6px 16px -8px rgba(142,42,34,.7);font-size:17px;padding:0 26px}
+.drop{outline:3px dashed var(--deep);outline-offset:-8px}
+.file{position:relative;overflow:hidden;display:inline-flex;align-items:center}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{border:0;background:transparent;border-bottom:3px solid transparent;border-radius:0;padding:0 10px}
+.tabs button[aria-selected=true]{border-bottom-color:var(--amber);color:var(--ink)}
+.view{flex:1;display:none;flex-direction:column}
+.view.on{display:flex}
+.diff{padding:18px 20px;font:18px/2.1 var(--f);white-space:pre-wrap;overflow-wrap:anywhere;flex:1}
+del{color:var(--red);background:var(--redbg);text-decoration-thickness:2px;border-radius:4px;padding:0 2px}
+ins{color:var(--grn);background:var(--grnbg);text-decoration:none;border-radius:4px;padding:0 2px}
+.list{list-style:none;margin:0;padding:8px 14px;flex:1}
+.list li{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:12px 6px;border-bottom:1px solid var(--line)}
+.list .pair{font:18px/1.8 var(--f)}
+.list .why{font-size:14px;color:var(--mute)}
+.empty{margin:auto;text-align:center;color:var(--mute);padding:30px;max-width:340px}
+.empty svg{display:block;margin:0 auto 12px}
+.prog{height:4px;background:var(--line);border-radius:4px;overflow:hidden;flex:1 1 120px;display:none}
+.prog i{display:block;height:100%;width:0;background:var(--amber);transition:width .4s}
+.count{font-weight:700;color:var(--red)}
+.msg{font-size:14px}
+.msg.err{color:var(--red)}
+</style>
+<main class="desk">
+  <section class="sheet" id="inSheet">
+    <div class="bar">
+      <b>النص الأصلي</b>
+      <div class="grp">
+        <span class="file"><button type="button" tabindex="-1">رفع ملف</button><input id="fileIn" type="file" accept=".docx,.txt" aria-label="رفع ملف Word أو نصي"></span>
+        <button type="button" id="clearBtn">مسح</button>
+      </div>
+    </div>
+    <textarea id="src" placeholder="الصقي نص التقرير هنا، أو اسحبي ملف Word وأفلتيه…" aria-label="النص الأصلي"></textarea>
+    <div class="foot">
+      <span id="stats">0 كلمة</span>
+      <div class="prog" id="prog"><i></i></div>
+      <button type="button" class="go" id="goBtn">صحّحي النص</button>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="bar">
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-v="out">النص المصحّح</button>
+        <button role="tab" aria-selected="false" data-v="diff">المقارنة</button>
+        <button role="tab" aria-selected="false" data-v="list">التعديلات <span class="count" id="cnt"></span></button>
+      </div>
+      <button type="button" id="copyBtn" disabled>نسخ النص</button>
+    </div>
+    <div class="view on" id="v-out">
+      <div class="empty" id="emptyOut">
+        <svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--teal)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        سيظهر النص المصحّح هنا، ويمكنك تعديله قبل نسخه.
+      </div>
+      <textarea id="out" hidden aria-label="النص المصحح"></textarea>
+    </div>
+    <div class="view" id="v-diff"><div class="diff" id="diff"><div class="empty">الأحمر المشطوب حُذف، والأخضر أُضيف.</div></div></div>
+    <div class="view" id="v-list"><ul class="list" id="list"><li class="empty">ستظهر قائمة الأخطاء وسبب كل تصحيح.</li></ul></div>
+    <div class="foot"><span class="msg" id="msg" role="status" aria-live="polite">جاهز.</span></div>
+  </section>
+</main>
+
+<style>
+.key{margin-top:20px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.key summary{cursor:pointer;font-weight:600;min-height:32px}
+.key p{margin:8px 0;color:var(--mute);font-size:15px}
+.key .row{display:flex;flex-wrap:wrap;gap:8px}
+.key input{flex:1 1 260px;min-height:44px;border:1px solid var(--line);border-radius:999px;background:var(--bg);padding:0 12px;font-size:16px;direction:ltr}
+.note{color:var(--mute);font-size:13px;margin-top:14px}
+</style>
+<details class="key" id="keyBox" hidden>
+  <summary>مفتاح تشغيل المدقق (مرة واحدة فقط)</summary>
+  <p>هذه النسخة تعمل خارج Claude، لذا تحتاج مفتاح Anthropic API. يُحفظ المفتاح في هذا المتصفح فقط ولا يُرسل إلا إلى Anthropic.</p>
+  <div class="row"><input id="keyIn" type="password" placeholder="sk-ant-..." autocomplete="off" aria-label="مفتاح API"><button type="button" id="keySave">حفظ</button></div>
+</details>
+<p class="note">التدقيق آلي بالذكاء الاصطناعي؛ راجعي قائمة التعديلات قبل الاعتماد النهائي، خصوصًا الأسماء والأرقام والمصطلحات.</p>
+</div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const src=$('#src'),out=$('#out'),msg=$('#msg'),goBtn=$('#goBtn'),copyBtn=$('#copyBtn'),prog=$('#prog');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const say=(t,err)=>{msg.textContent=t;msg.className='msg'+(err?' err':'')};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+let sample=null,engineReady=false,original='',changes=[];
+
+/* ---------- المحرّك: Claude داخل المنصة، أو مفتاح API خارجها ---------- */
+async function initEngine(){
+  if(window.claude&&claude.use){try{sample=await claude.use('sample')}catch(e){sample=null}}
+  if(!sample){$('#keyBox').hidden=false;$('#keyIn').value=store.get('ak')||'';if(!store.get('ak'))$('#keyBox').open=true}
+  engineReady=true;
+}
+initEngine();
+$('#keySave').addEventListener('click',()=>{store.set('ak',$('#keyIn').value.trim());$('#keyBox').open=false;say('تم حفظ المفتاح.')});
+
+const SYSTEM=`أنت مدقق لغوي عربي محترف وخبير في الفصحى المعاصرة ولغة التقارير الرسمية والإدارية.
+مهمتك تدقيق النص المرسل وإرجاعه مصحّحًا. صحّح:
+- الإملاء: الهمزات (أول الكلمة ووسطها وآخرها، همزة الوصل والقطع: إن/أن، إلى، أحمد، استخدام)، التاء المربوطة والهاء، الألف المقصورة والياء (على، إلى، مستوى)، الألف الفارقة بعد واو الجماعة، الأخطاء الطباعية والحروف الناقصة أو الزائدة والكلمات المكررة.
+- النحو والصرف: المطابقة في التذكير والتأنيث والعدد، العدد والمعدود، المرفوع والمنصوب والمجرور (مثل: كان المشاركون/ إنّ المشاركين، الأسماء الخمسة، جمع المذكر السالم والمثنى بعد الحروف)، حروف الجر الصحيحة مع الأفعال، الأخطاء الشائعة (مثل: "تم" الزائدة حين يلزم، "كافة" بموضعها الصحيح، "بالرغم" وغيرها).
+- علامات الترقيم: الفاصلة العربية (،) والفاصلة المنقوطة (؛) وعلامة الاستفهام (؟)، ومسافات صحيحة قبل العلامات وبعدها.
+قواعد صارمة:
+- لا تغيّر المعنى ولا الأرقام ولا التواريخ ولا أسماء الأشخاص والجهات ولا المصطلحات الفنية أو الكلمات الأجنبية.
+- حافظ على تقسيم الفقرات وفواصل الأسطر والتعداد كما هي تمامًا.
+- لا تضف تشكيلًا إلا عند لبس حقيقي.
+{MODE}
+أعد JSON فقط بدون أي نص آخر وبدون علامات كود، بهذا الشكل:
+{"corrected":"النص كاملًا بعد التصحيح","changes":[{"from":"الخطأ كما ورد","to":"التصحيح","why":"سبب مختصر جدًا"}]}
+إن لم توجد أخطاء فأعد النص كما هو و"changes":[].`;
+const MODES={strict:'- صحّح الأخطاء فقط، ولا تعِد صياغة الجمل السليمة.',
+polish:'- بعد التصحيح، حسّن الصياغة تحسينًا خفيفًا لتلائم التقارير الرسمية: أزل الركاكة والتكرار والعامية، وفضّل التراكيب العربية السليمة على الترجمة الحرفية، دون إطالة أو حذف معلومات. واذكر كل تحسين في قائمة التعديلات.'};
+
+async function ask(text,mode){
+  const sys=SYSTEM.replace('{MODE}',MODES[mode]);
+  const user='النص المطلوب تدقيقه بين الوسمين:\n<text>\n'+text+'\n</text>';
+  let raw;
+  if(sample){
+    const r=await sample([{role:'user',content:sys+'\n\n'+user}],{modelTier:'complex',cache:false});
+    raw=r.text;
+  }else{
+    const key=store.get('ak');
+    if(!key)throw{message:'أدخلي مفتاح API في الأسفل أولًا.'};
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:16000,system:sys,messages:[{role:'user',content:user}]})});
+    const d=await res.json();
+    if(!res.ok)throw{message:res.status===401?'المفتاح غير صحيح.':(d.error&&d.error.message)||'تعذّر الاتصال.'};
+    raw=(d.content||[]).map(c=>c.text||'').join('');
+  }
+  const a=raw.indexOf('{'),b=raw.lastIndexOf('}');
+  try{const j=JSON.parse(raw.slice(a,b+1));return{corrected:String(j.corrected??text),changes:Array.isArray(j.changes)?j.changes:[]}}
+  catch(e){return{corrected:raw.replace(/^[\s\S]*?<text>\n?|\n?<\/text>[\s\S]*$/g,'').trim()||text,changes:[]}}
+}
+
+/* تقسيم التقارير الطويلة إلى أجزاء على حدود الفقرات */
+function chunks(t,max=2500){
+  const paras=t.split(/(\n+)/),res=[];let cur='';
+  for(const p of paras){if(cur.length+p.length>max&&cur.trim()){res.push(cur);cur=''}cur+=p}
+  if(cur)res.push(cur);return res;
+}
+
+goBtn.addEventListener('click',async()=>{
+  const text=src.value;
+  if(!text.trim()){say('الصقي النص أولًا.',1);src.focus();return}
+  if(!engineReady){say('لحظة، جارٍ التجهيز…');return}
+  goBtn.disabled=true;copyBtn.disabled=true;original=text;changes=[];
+  const parts=chunks(text),fixed=[];prog.style.display='block';
+  try{
+    for(let i=0;i<parts.length;i++){
+      say(parts.length>1?`جارٍ التدقيق… الجزء ${i+1} من ${parts.length}`:'جارٍ التدقيق…');
+      prog.firstElementChild.style.width=((i+.4)/parts.length*100)+'%';
+      const lead=parts[i].match(/^\s*/)[0],trail=parts[i].match(/\s*$/)[0];
+      const r=await ask(parts[i].trim(),$('#mode').value);
+      fixed.push(lead+r.corrected.trim()+trail);changes.push(...r.changes);
+      prog.firstElementChild.style.width=((i+1)/parts.length*100)+'%';
+    }
+    show(fixed.join(''));
+    say(changes.length?`اكتمل التدقيق: ${changes.length} تعديل.`:'اكتمل التدقيق.');
+  }catch(e){
+    say(e&&e.code==='not_granted'?'لم يُسمح بتشغيل المدقق.':e&&e.code==='rate_limited'?'ضغط كبير الآن، حاولي بعد دقيقة.':(e&&e.message)||'حدث خطأ، حاولي مجددًا.',1);
+    if(fixed.length)show(fixed.join('')+parts.slice(fixed.length).join(''));
+  }finally{goBtn.disabled=false;setTimeout(()=>prog.style.display='none',800)}
+});
+
+function show(t){
+  $('#emptyOut').hidden=true;out.hidden=false;out.value=t;copyBtn.disabled=false;
+  $('#diff').innerHTML=diffHTML(original,t);
+  $('#cnt').textContent=changes.length?`(${changes.length})`:'';
+  $('#list').innerHTML=changes.length?changes.map(c=>`<li><span class="pair"><del>${esc(c.from||'')}</del> ← <ins>${esc(c.to||'')}</ins></span><span class="why">${esc(c.why||'')}</span></li>`).join(''):'<li class="empty">لم تُرصد أخطاء. النص سليم.</li>';
+  store.set('lastOut',t);
+}
+
+/* مقارنة كلمة بكلمة */
+function diffHTML(a,b){
+  const A=a.split(/(\s+)/),B=b.split(/(\s+)/),n=A.length,m=B.length;
+  if(n*m>4e6)return esc(b);
+  const L=Array.from({length:n+1},()=>new Uint32Array(m+1));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=A[i]===B[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  let i=0,j=0,h='',d='',s='';
+  const flush=()=>{if(d.trim())h+=`<del>${esc(d)}</del>`;else h+=esc(d);if(s.trim())h+=`<ins>${esc(s)}</ins>`;else if(!d.trim())h+=esc(s);d='';s=''};
+  while(i<n&&j<m){if(A[i]===B[j]){flush();h+=esc(A[i]);i++;j++}else if(L[i+1][j]>=L[i][j+1])d+=A[i++];else s+=B[j++]}
+  while(i<n)d+=A[i++];while(j<m)s+=B[j++];flush();return h;
+}
+
+/* التبويبات */
+document.querySelectorAll('[role=tab]').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('[role=tab]').forEach(x=>x.setAttribute('aria-selected',x===t));
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t.dataset.v));
+}));
+
+/* النسخ */
+copyBtn.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(out.value);say('تم النسخ ✓')}
+  catch(e){out.hidden=false;out.focus();out.select();try{document.execCommand('copy');say('تم النسخ ✓')}catch(_){say('حدّدي النص واضغطي نسخ.',1)}}
+});
+
+/* الملفات */
+async function readFile(f){
+  if(!f)return;
+  try{
+    if(/\.txt$/i.test(f.name)){src.value=await f.text()}
+    else if(/\.docx$/i.test(f.name)){
+      say('جارٍ قراءة الملف…');
+      if(!window.mammoth)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+      const r=await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()});
+      src.value=r.value.replace(/\n{3,}/g,'\n\n').trim();
+    }else{say('الملفات المدعومة: Word (.docx) أو نص (.txt). لملف PDF انسخي النص والصقيه.',1);return}
+    stats();save();say('تم تحميل الملف: '+f.name);
+  }catch(e){say('تعذّرت قراءة الملف.',1)}
+}
+$('#fileIn').addEventListener('change',e=>{readFile(e.target.files[0]);e.target.value=''});
+const sheet=$('#inSheet');
+sheet.addEventListener('dragover',e=>{e.preventDefault();sheet.classList.add('drop')});
+sheet.addEventListener('dragleave',()=>sheet.classList.remove('drop'));
+sheet.addEventListener('drop',e=>{e.preventDefault();sheet.classList.remove('drop');readFile(e.dataTransfer.files[0])});
+
+/* العدّاد والمسودة */
+function stats(){const w=(src.value.match(/\S+/g)||[]).length;$('#stats').textContent=w+' كلمة'}
+let tm;function save(){clearTimeout(tm);tm=setTimeout(()=>store.set('draft',src.value),400)}
+src.addEventListener('input',()=>{stats();save()});
+$('#clearBtn').addEventListener('click',()=>{src.value='';stats();save();src.focus()});
+src.value=store.get('draft')||'';stats();
+}
+</script>
+</body>
+</html>
